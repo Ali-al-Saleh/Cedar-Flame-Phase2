@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+// Components
 import NavBar from "./components/NavBar";
 import ModeSelect from "./components/ModeSelect";
 import Home from "./components/Home";
@@ -11,6 +12,9 @@ import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
 import Footer from "./components/Footer";
 import FireToast from "./components/FireToast"; 
+import Login from './components/Login';
+import Signup from './components/Signup';
+import Admin from './components/Admin';
 
 import "./components/styles/App.css";
 
@@ -56,6 +60,7 @@ function App() {
         {mode && <NavBar cart={cart} mode={mode} />}
 
         <Routes>
+          {/* --- PUBLIC ROUTES --- */}
           <Route path="/mode-select" element={<ModeSelect setMode={setMode} />} />
           
           <Route
@@ -85,6 +90,14 @@ function App() {
           />
           
           <Route path="/checkout" element={<Checkout cart={cart} mode={mode} />} />
+
+          {/* --- AUTH ROUTES --- */}
+          <Route path="/login" element={<Login setMode={setMode} />} />
+          <Route path="/signup" element={<Signup />} />
+
+          {/* --- ADMIN ROUTE --- */}
+          <Route path="/admin" element={<Admin />} />
+
         </Routes>
 
         {mode && <Footer />}

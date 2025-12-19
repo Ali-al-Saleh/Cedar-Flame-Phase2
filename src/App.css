@@ -1,5 +1,3 @@
-/* ============ GLOBAL LAYOUT & THEME ============ */
-
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -551,22 +549,6 @@ body {
   }
 }
 
-
-.aboutPage {
-  background: linear-gradient(135deg, #f9eee4, #f9e1dd);
-}
-
-.menuPage {
-  background: linear-gradient(135deg, #f9eee4, #f3e9ff);
-}
-
-.cartPage,
-.checkoutPage {
-  max-width: 1150px;
-  background: linear-gradient(135deg, #f9eee4, #f4e0d1);
-}
-
-
 .embers-container {
   position: absolute;
   top: 0;
@@ -615,13 +597,14 @@ body {
 .ember:nth-child(6) { left: 80%; animation-duration: 13s; animation-delay: 5s; }
 .ember:nth-child(7) { left: 90%; animation-duration: 10s; animation-delay: 2s; }
 
+
 .fire-toast {
   position: fixed;
   bottom: 2rem;
-  right: 2rem; 
+  right: 2rem;
   background: rgba(10, 5, 5, 0.95);
-  border: 1px solid #D4AF37; 
-  border-left: 5px solid #8b1e3f; 
+  border: 1px solid #D4AF37;
+  border-left: 5px solid #8b1e3f;
   color: #fff;
   padding: 1rem 1.5rem;
   border-radius: 12px;
@@ -630,19 +613,25 @@ body {
   gap: 12px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   z-index: 9999;
-  
-
   transform: translateY(100px);
   opacity: 0;
+  pointer-events: none; 
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .fire-toast.show {
   transform: translateY(0);
   opacity: 1;
+  pointer-events: all;
 }
 
 .fire-icon {
   font-size: 1.5rem;
-  animation: pulse 1s infinite;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }

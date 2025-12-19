@@ -1,10 +1,42 @@
-import React, { useState } from "react";
-import menuItems from "./MenuData";
+import React, { useState, useEffect } from "react";
+import axios from 'axios';
 import "./styles/Menu.css";
 
+// 1. Define the specific order you want the categories to appear in
+const categoryOrder = [
+  "Side",      // Appetizers/Starters first
+  "Salad", 
+  "Soup", 
+  "Pizza",     // Mains
+  "Burger", 
+  "Main",      // Platters/Steaks
+  "Seafood", 
+  "Pasta", 
+  "Wrap", 
+  "Vegan", 
+  "Kids", 
+  "Deals", 
+  "Dessert",   // Sweets
+  "Drink"      // Drinks last
+];
+
 function Menu({ mode, addToCart }) {
+  const [menuItems, setMenuItems] = useState([]);
   const [activeCategory, setActiveCategory] = useState("All");
 
+  useEffect(() => {
+    axios.get('http://localhost:8081/menu')
+      .then(res => {
+        // 2. SORT the data immediately based on our custom list
+        const sortedData = res.data.sort((a, b) => {
+          return categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
+        });
+        setMenuItems(sortedData);
+      })
+      .catch(err => console.log("Error fetching menu:", err));
+  }, []);
+
+  // 3. Dynamic Categories (Now they will naturally appear in the correct order)
   const categories = ["All", ...new Set(menuItems.map((item) => item.category))];
 
   const filteredItems =
@@ -44,6 +76,7 @@ function Menu({ mode, addToCart }) {
 
       <section className="menu-grid">
         {filteredItems.map((item, index) => {
+          // Badge Logic
           const badgeClasses = ["menu-card-badge"];
           if (item.badge) {
             const lower = item.badge.toLowerCase();
@@ -65,9 +98,10 @@ function Menu({ mode, addToCart }) {
             >
               <div className="menu-card-image-wrap">
                 <img
-                  src={item.image}
+                  src={`http://localhost:8081/images/${item.image}`}
                   alt={item.name}
                   className="menu-card-image"
+                  onError={(e) => {e.target.src = 'https://via.placeholder.com/300x200?text=No+Image'}}
                 />
 
                 {item.badge && (
@@ -94,7 +128,7 @@ function Menu({ mode, addToCart }) {
 
                 <div className="menu-card-footer">
                   <span className="menu-card-price">
-                    ${item.price.toFixed(2)}
+                    ${Number(item.price).toFixed(2)}
                   </span>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios"; 
 import "./styles/Checkout.css";
 
 function Checkout({ cart = [], mode }) {
@@ -25,9 +26,44 @@ function Checkout({ cart = [], mode }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    alert(`Thank you, ${formData.fullName}! \n\nYour order has been placed successfully.\nTotal: $${total.toFixed(2)}\n\nWe will contact you at ${formData.phone} shortly.`);
-    
-    navigate("/"); 
+    // 1. Validation
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    // 2. Get User ID
+    const userId = localStorage.getItem("id") || 1;
+
+    // 3. Prepare Data
+    const orderPayload = {
+      user_id: userId,
+      total_amount: total,
+      order_details: JSON.stringify({
+        customer: formData,
+        items: cart,
+        fees: { subtotal, deliveryFee, total }
+      }),
+      status: 'pending'
+    };
+
+    // 4. Send to Backend
+    axios.post('http://localhost:8081/place-order', orderPayload)
+      .then(res => {
+        if(res.data.Status === "Success") {
+          
+          alert(`Thank you, ${formData.fullName}!\n\nYour order has been placed successfully.\nTotal: $${total.toFixed(2)}\n\nWe will contact you at ${formData.phone} shortly.`);
+          
+          navigate("/"); 
+          window.location.reload(); 
+        } else {
+          alert("Backend Error: " + JSON.stringify(res.data));
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Network Error: Make sure your Backend (port 8081) is running!");
+      });
   };
 
   return (
@@ -36,6 +72,7 @@ function Checkout({ cart = [], mode }) {
 
       <div className="checkout-container">
         
+        {/* LEFT SECTION: FORM */}
         <div className="checkout-form-section">
           <h2 className="section-title">Contact Details</h2>
           <form className="checkout-form" onSubmit={handleSubmit}>
@@ -111,6 +148,7 @@ function Checkout({ cart = [], mode }) {
           </form>
         </div>
 
+        {/* RIGHT SECTION: RECEIPT SUMMARY */}
         <div className="checkout-summary-section">
           <div className="receipt-card">
             <h3 className="receipt-header">Order Summary</h3>
