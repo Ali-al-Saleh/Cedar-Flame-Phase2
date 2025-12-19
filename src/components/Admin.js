@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import '../components/styles/App.css';
+import '../components/styles/App.css'; 
 
 function Admin() {
     const [data, setData] = useState([]);
@@ -9,7 +8,7 @@ function Admin() {
         name: '',
         description: '',
         price: '',
-        category: 'Burgers',
+        category: 'Burger',
         file: null
     });
     
@@ -73,11 +72,26 @@ function Admin() {
                     <input type="text" name="name" placeholder="Name" onChange={handleInput} required style={{display:'block', width:'100%', marginBottom:'10px'}}/>
                     <input type="text" name="description" placeholder="Description" onChange={handleInput} required style={{display:'block', width:'100%', marginBottom:'10px'}}/>
                     <input type="number" name="price" placeholder="Price" onChange={handleInput} required style={{display:'block', width:'100%', marginBottom:'10px'}}/>
-                    <select name="category" onChange={handleInput} style={{display:'block', width:'100%', marginBottom:'10px'}}>
-                        <option value="Burgers">Burgers</option>
+                    
+                    <select name="category" onChange={handleInput} style={{display:'block', width:'100%', marginBottom:'10px', padding: '8px'}}>
+                        <option value="Burger">Burger</option>
                         <option value="Pizza">Pizza</option>
                         <option value="Platters">Platters</option>
+                        <option value="Sandwiches">Sandwiches</option>
+                        <option value="Side">Side</option>
+                        <option value="Salad">Salad</option>
+                        <option value="Soup">Soup</option>
+                        <option value="Main">Main</option>
+                        <option value="Seafood">Seafood</option>
+                        <option value="Pasta">Pasta</option>
+                        <option value="Wrap">Wrap</option>
+                        <option value="Vegan">Vegan</option>
+                        <option value="Kids">Kids</option>
+                        <option value="Deals">Deals</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Drink">Drink</option>
                     </select>
+
                     <input type="file" onChange={handleFile} required style={{display:'block', width:'100%', marginBottom:'10px'}}/>
                     <button type="submit" className="place-order-btn">Add Item</button>
                 </form>
@@ -91,6 +105,7 @@ function Admin() {
                         <img src={`http://localhost:8081/images/` + item.image} alt="" style={{width:'100%', height:'150px', objectFit:'cover'}}/>
                         <h3>{item.name}</h3>
                         <p>{item.description}</p>
+                        <p><strong>{item.category}</strong></p> {/* Added Category Label */}
                         <p>${item.price}</p>
                         <button onClick={() => handleDelete(item.id)} style={{background:'red', color:'white', border:'none', padding:'5px 10px', cursor:'pointer'}}>Delete</button>
                     </div>
